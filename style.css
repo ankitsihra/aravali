@@ -129,3 +129,4 @@ header{flex-wrap:wrap;padding-top:8px}header nav{order:3}header .name{padding:10
 .smap button[data-s][aria-pressed=true]::before{box-shadow:0 0 0 3px #fff}
 .file{color:var(--gold);font-weight:700;margin-bottom:8px}#barkhara{scroll-margin-top:60px}
 @media(max-width:800px){.marks{grid-template-columns:minmax(0,1fr)}}
+.mail{font-size:clamp(19px,2vw,24px);font-weight:700;overflow-wrap:anywhere}#contact{scroll-margin-top:60px}
