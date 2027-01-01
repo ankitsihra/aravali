@@ -120,4 +120,4 @@ header{flex-wrap:wrap;padding-top:8px}header nav{order:3}header .name{padding:10
 .sanc summary small{font-size:15px;line-height:1.4;color:var(--soft);text-align:right}.sanc summary:hover h3,.sanc details[open] h3{color:var(--rose)}
 .sanc details>div{padding-bottom:20px}.sanc .rows{margin:4px 0 14px}.sanc .rows div{padding:9px 0}.sanc .src{margin:0}
 @media(max-width:800px){.sanc{grid-template-columns:minmax(0,1fr)}.smap{position:static}.sanc details{scroll-margin-top:70px}}
-#smap button.u span{left:50%;top:-8px}
+#smap button.u span{left:50%;top:46px}
