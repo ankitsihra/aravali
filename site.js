@@ -45,6 +45,14 @@ const ro=new ResizeObserver(draw);ro.observe(svg);
 document.getElementById('hills').innerHTML=Array.from({length:128},(_,i)=>{const gone=Math.floor((i+1)*31/128)>Math.floor(i*31/128);const a=8+i*7%9;
  return '<svg viewBox="0 0 52 30"'+(gone?' class="gone"':'')+'><path d="M1 29C10 27 14 '+a+' 23 '+(a-4)+'S34 '+(a+10)+' 39 '+(a+9)+'S46 28 51 29Z"/></svg>'}).join('');
 
+// Barkhara: drag to compare the two satellite views
+const cmp=document.getElementById('cmp'),cmpBox=cmp.querySelector('.cmpbox'),cmpIn=cmp.querySelector('input');
+const setCmp=v=>{cmpIn.value=v;cmp.style.setProperty('--p',cmpIn.value+'%')};
+const dragCmp=e=>{const r=cmpBox.getBoundingClientRect();setCmp((e.clientX-r.left)/r.width*100)};
+cmpIn.oninput=()=>setCmp(cmpIn.value);
+cmpBox.onpointerdown=e=>{cmpBox.setPointerCapture(e.pointerId);dragCmp(e)};
+cmpBox.onpointermove=e=>{if(cmpBox.hasPointerCapture(e.pointerId))dragCmp(e)};
+
 // Sections open one at a time. Without this script the whole site shows as one long page.
 const secs=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('nav a')];
 const show=()=>{const t=document.getElementById(location.hash.slice(1)),s=t&&t.closest('main>section')||secs[0];
