@@ -109,9 +109,9 @@ header{flex-wrap:wrap;padding-top:8px}header nav{order:3}header .name{padding:10
 /* sanctuaries: map beside the list */
 .sanc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;margin-top:28px;align-items:start}
 .smap{position:sticky;top:84px}.smap .map{border-radius:4px}
-#smap button{width:28px;height:28px}#smap button::before{inset:6px}#smap button[aria-pressed=true]{z-index:2}#smap button[aria-pressed=true]::before{inset:3px}
-#smap button span{opacity:0;left:32px;pointer-events:none}#smap button.l span{left:auto;right:32px}#smap button[aria-pressed=true] span,#smap button:hover span,#smap button:focus-visible span{opacity:1}
-#smap .off{opacity:.25}
+.smap button{width:28px;height:28px}.smap button::before{inset:6px}.smap button[aria-pressed=true]{z-index:2}.smap button[aria-pressed=true]::before{inset:3px}
+.smap button span{opacity:0;left:32px;pointer-events:none}.smap button.l span{left:auto;right:32px}.smap button[aria-pressed=true] span,.smap button:hover span,.smap button:focus-visible span{opacity:1}
+.smap .off{opacity:.25}
 .find{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}.find[hidden]{display:none}.find b{flex-basis:100%}
 .find button{font:inherit;font-size:16px;line-height:1.4;min-height:40px;padding:6px 14px;border:1px solid var(--rose);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
 .find button[aria-pressed=true]{background:var(--rose);color:var(--bg)}
@@ -120,4 +120,12 @@ header{flex-wrap:wrap;padding-top:8px}header nav{order:3}header .name{padding:10
 .sanc summary small{font-size:15px;line-height:1.4;color:var(--soft);text-align:right}.sanc summary:hover h3,.sanc details[open] h3{color:var(--rose)}
 .sanc details>div{padding-bottom:20px}.sanc .rows{margin:4px 0 14px}.sanc .rows div{padding:9px 0}.sanc .src{margin:0}
 @media(max-width:800px){.sanc{grid-template-columns:minmax(0,1fr)}.smap{position:static}.sanc details{scroll-margin-top:70px}}
-#smap button.u span{left:50%;top:46px}
+.smap button.u span{left:50%;top:46px}
+
+/* mining cases */
+.marks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 40px;margin:24px 0 0}.marks dd{margin:8px 0 0;font-size:16px;line-height:1.5}
+.mark{display:inline-flex;align-items:center;gap:9px;font-weight:700;font-size:16px;line-height:1.3}.mark::before{content:"";flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #421733;box-shadow:0 0 0 1px var(--line)}
+.mark.found::before,.smap button[data-s=found]::before{background:#ff5a3c}.mark.pend::before,.smap button[data-s=pend]::before{background:#ffc928}.mark.lic::before,.smap button[data-s=lic]::before{background:#fff}
+.smap button[data-s][aria-pressed=true]::before{box-shadow:0 0 0 3px #fff}
+.file{color:var(--gold);font-weight:700;margin-bottom:8px}#barkhara{scroll-margin-top:60px}
+@media(max-width:800px){.marks{grid-template-columns:minmax(0,1fr)}}

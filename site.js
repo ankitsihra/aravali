@@ -53,15 +53,17 @@ cmpIn.oninput=()=>setCmp(cmpIn.value);
 cmpBox.onpointerdown=e=>{cmpBox.setPointerCapture(e.pointerId);dragCmp(e)};
 cmpBox.onpointermove=e=>{if(cmpBox.hasPointerCapture(e.pointerId))dragCmp(e)};
 
-// Sanctuaries: dots open entries, animal buttons narrow the list
-const smap=document.getElementById('smap'),find=document.getElementById('find'),sanc=[...document.querySelectorAll('.sanc details')];
-const dots=sanc.map(d=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.style.left=d.dataset.x+'%';b.style.top=d.dataset.y+'%';b.className=d.id==='jamwa-ramgarh'?'u':d.dataset.x>50?'l':'';
- s.textContent=d.querySelector('h3').textContent;b.append(s);b.setAttribute('aria-pressed',d.open);
- b.onclick=()=>{if(d.hidden)pick('');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
- d.ontoggle=()=>{b.setAttribute('aria-pressed',d.open);if(d.open)sanc.forEach(o=>{if(o!==d)o.open=false})};smap.append(b);return b});
-const pick=a=>{find.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
- sanc.forEach((d,i)=>{const ok=!a||d.dataset.t.split(' ').includes(a);d.hidden=!ok;dots[i].classList.toggle('off',!ok);if(!ok)d.open=false})};
-find.hidden=false;find.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a)};
+// Sanctuaries and mining cases: dots open entries, buttons narrow the list
+document.querySelectorAll('.sanc').forEach(box=>{
+ const map=box.querySelector('.map'),find=box.querySelector('.find'),all=[...box.querySelectorAll('details')];
+ const dots=all.map(d=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.style.left=d.dataset.x+'%';b.style.top=d.dataset.y+'%';
+  b.className=d.dataset.p??(d.dataset.x>50?'l':'');if(d.dataset.s)b.dataset.s=d.dataset.s;
+  s.textContent=d.querySelector('h3').textContent;b.append(s);b.setAttribute('aria-pressed',d.open);
+  b.onclick=()=>{if(d.hidden)pick('');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+  d.ontoggle=()=>{b.setAttribute('aria-pressed',d.open);if(d.open)all.forEach(o=>{if(o!==d)o.open=false})};map.append(b);return b});
+ const pick=a=>{find.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+  all.forEach((d,i)=>{const ok=!a||d.dataset.t.split(' ').includes(a);d.hidden=!ok;dots[i].classList.toggle('off',!ok);if(!ok)d.open=false})};
+ find.hidden=false;find.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a)}});
 
 // Sections open one at a time. Without this script the whole site shows as one long page.
 const secs=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('nav a')];
