@@ -53,11 +53,22 @@ cmpIn.oninput=()=>setCmp(cmpIn.value);
 cmpBox.onpointerdown=e=>{cmpBox.setPointerCapture(e.pointerId);dragCmp(e)};
 cmpBox.onpointermove=e=>{if(cmpBox.hasPointerCapture(e.pointerId))dragCmp(e)};
 
+// Sanctuaries: dots open entries, animal buttons narrow the list
+const smap=document.getElementById('smap'),find=document.getElementById('find'),sanc=[...document.querySelectorAll('.sanc details')];
+const dots=sanc.map(d=>{const b=document.createElement('button'),s=document.createElement('span');b.type='button';b.style.left=d.dataset.x+'%';b.style.top=d.dataset.y+'%';b.className=d.id==='jamwa-ramgarh'?'u':d.dataset.x>50?'l':'';
+ s.textContent=d.querySelector('h3').textContent;b.append(s);b.setAttribute('aria-pressed',d.open);
+ b.onclick=()=>{if(d.hidden)pick('');d.open=true;d.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})};
+ d.ontoggle=()=>{b.setAttribute('aria-pressed',d.open);if(d.open)sanc.forEach(o=>{if(o!==d)o.open=false})};smap.append(b);return b});
+const pick=a=>{find.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.a===a));
+ sanc.forEach((d,i)=>{const ok=!a||d.dataset.t.split(' ').includes(a);d.hidden=!ok;dots[i].classList.toggle('off',!ok);if(!ok)d.open=false})};
+find.hidden=false;find.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a)};
+
 // Sections open one at a time. Without this script the whole site shows as one long page.
 const secs=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('nav a')];
 const show=()=>{const t=document.getElementById(location.hash.slice(1)),s=t&&t.closest('main>section')||secs[0];
  secs.forEach(x=>x.hidden=x!==s);nav.forEach(a=>{if(a.hash==='#'+s.id){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-120}else a.removeAttribute('aria-current')});
  const g=document.getElementById('lang');g.href=g.getAttribute('href').split('#')[0]+'#'+(t?t.id:'home');
+ if(t&&t.matches('details'))t.open=true;
  if(t&&t!==s)t.scrollIntoView();else scrollTo(0,0)};
 addEventListener('hashchange',show);show();
 }

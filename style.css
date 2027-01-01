@@ -105,3 +105,19 @@ footer{background:#2a0c20;color:#fbe9dc;padding:36px max(5vw,16px)}footer a{colo
 header{flex-wrap:wrap;padding-top:8px}header nav{order:3}header .name{padding:10px 0 0}nav{width:100%;margin-left:-11px}nav a{padding:10px 11px}html{scroll-padding-top:100px}}
 @media(max-width:560px){.who{grid-template-columns:minmax(0,1fr)}.who aside{grid-column:1}.who figure{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:end}.parks article{grid-template-columns:90px minmax(0,1fr)}.day li,.case li,.rows div{grid-template-columns:minmax(0,1fr)}.map button{width:30px;height:30px}.map button::before{inset:7px}.map button[aria-pressed=true]::before{inset:4px}.map button span{font-size:13px;left:27px}.map button.l span{right:29px}.seas{grid-template-columns:1fr}#hills{grid-template-columns:repeat(8,minmax(0,1fr))}.map i{font-size:13px}}
 @media print{header,.next,.chips{display:none}main>section{display:block!important}}
+
+/* sanctuaries: map beside the list */
+.sanc{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:28px 56px;margin-top:28px;align-items:start}
+.smap{position:sticky;top:84px}.smap .map{border-radius:4px}
+#smap button{width:28px;height:28px}#smap button::before{inset:6px}#smap button[aria-pressed=true]{z-index:2}#smap button[aria-pressed=true]::before{inset:3px}
+#smap button span{opacity:0;left:32px;pointer-events:none}#smap button.l span{left:auto;right:32px}#smap button[aria-pressed=true] span,#smap button:hover span,#smap button:focus-visible span{opacity:1}
+#smap .off{opacity:.25}
+.find{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:22px}.find[hidden]{display:none}.find b{flex-basis:100%}
+.find button{font:inherit;font-size:16px;line-height:1.4;min-height:40px;padding:6px 14px;border:1px solid var(--rose);border-radius:99px;background:none;color:var(--ink);cursor:pointer}
+.find button[aria-pressed=true]{background:var(--rose);color:var(--bg)}
+.sanc details{border-top:1px solid var(--line);scroll-margin-top:80px}.sanc details:last-child{border-bottom:1px solid var(--line)}
+.sanc summary{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:14px 0;cursor:pointer;list-style:none}.sanc summary::-webkit-details-marker{display:none}
+.sanc summary small{font-size:15px;line-height:1.4;color:var(--soft);text-align:right}.sanc summary:hover h3,.sanc details[open] h3{color:var(--rose)}
+.sanc details>div{padding-bottom:20px}.sanc .rows{margin:4px 0 14px}.sanc .rows div{padding:9px 0}.sanc .src{margin:0}
+@media(max-width:800px){.sanc{grid-template-columns:minmax(0,1fr)}.smap{position:static}.sanc details{scroll-margin-top:70px}}
+#smap button.u span{left:50%;top:-8px}
