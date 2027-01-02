@@ -1,3 +1,6 @@
+// An old link such as #cases, from when this was one long page, opens the new page
+const was=window.moved&&moved[decodeURIComponent(location.hash.slice(1))];if(was)location.replace(was);
+
 // Places on the opening map: name, x%, y%, one line, link target, link words, label side
 {
 const places=[
@@ -26,11 +29,13 @@ const hindi=[
 ['सरिस्का','वह जंगल जिसने अपने सारे बाघ खो दिए, और फिर से शुरुआत की।','सरिस्का की कहानी'],
 ['मेवात','यहाँ महाभारत मुसलमान जोगी गाते हैं।','मेव समाज से मिलिए'],
 ['मांगर बणी','दिल्ली से सटा वह जंगल जिस पर कोई कुल्हाड़ी नहीं चलाता। यह बाबा का जंगल है।','मांगर की कहानी']];
+const at={"garasia": "people.html#garasia", "kathodi": "people.html#kathodi", "origins": "origins.html", "bhil": "people.html#bhil", "molela": "people.html#molela", "raika": "people.html#raika", "why": "why-it-matters.html", "meena": "people.html#meena", "wildlife": "wildlife.html", "meo": "people.html#meo", "gujjar": "people.html#gujjar"};
 const map=document.getElementById('map'),card=document.getElementById('card');
+if(map){
 places.forEach((p,k)=>{const T=hi?hindi[k]:[p[0],p[3],p[5]];const b=document.createElement('button');b.type='button';b.style.left=p[1]+'%';b.style.top=p[2]+'%';b.className=p[6];
  const s=document.createElement('span');s.textContent=T[0];b.append(s);b.setAttribute('aria-pressed',p[0]==='Mangar Bani');
  b.onclick=()=>{map.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',o===b));
-  card.querySelector('h2').textContent=T[0];card.querySelector('p').textContent=T[1];const a=card.querySelector('a');a.textContent=T[2];a.href='#'+p[4]};
+  card.querySelector('h2').textContent=T[0];card.querySelector('p').textContent=T[1];const a=card.querySelector('a');a.textContent=T[2];a.href=at[p[4]]};
  map.append(b)});
 
 // Skyline: highest elevation (metres) at 220 steps from Gujarat to Delhi
@@ -40,18 +45,19 @@ const draw=()=>{const w=svg.clientWidth,h=230;if(!w)return;const X=i=>i/(sky.len
  const top=sky.indexOf(Math.max(...sky));
  svg.innerHTML='<path fill="#e08a55" d="M0 '+h+sky.map((m,i)=>'L'+X(i).toFixed(1)+' '+Y(m).toFixed(1)).join('')+'L'+w+' '+h+'Z"/><text x="'+(X(top)+12)+'" y="26" fill="#ffd68c" font-size="16">'+(hi?'गुरु शिखर, 1,722 मीटर':'Mount Abu, 1,722 m at Guru Shikhar')+'</text>'};
 const ro=new ResizeObserver(draw);ro.observe(svg);
+}
 
 // 128 hills, 31 missing, spread evenly
-document.getElementById('hills').innerHTML=Array.from({length:128},(_,i)=>{const gone=Math.floor((i+1)*31/128)>Math.floor(i*31/128);const a=8+i*7%9;
+const hills=document.getElementById('hills');if(hills)hills.innerHTML=Array.from({length:128},(_,i)=>{const gone=Math.floor((i+1)*31/128)>Math.floor(i*31/128);const a=8+i*7%9;
  return '<svg viewBox="0 0 52 30"'+(gone?' class="gone"':'')+'><path d="M1 29C10 27 14 '+a+' 23 '+(a-4)+'S34 '+(a+10)+' 39 '+(a+9)+'S46 28 51 29Z"/></svg>'}).join('');
 
 // Barkhara: drag to compare the two satellite views
-const cmp=document.getElementById('cmp'),cmpBox=cmp.querySelector('.cmpbox'),cmpIn=cmp.querySelector('input');
+const cmp=document.getElementById('cmp');if(cmp){const cmpBox=cmp.querySelector('.cmpbox'),cmpIn=cmp.querySelector('input');
 const setCmp=v=>{cmpIn.value=v;cmp.style.setProperty('--p',cmpIn.value+'%')};
 const dragCmp=e=>{const r=cmpBox.getBoundingClientRect();setCmp((e.clientX-r.left)/r.width*100)};
 cmpIn.oninput=()=>setCmp(cmpIn.value);
 cmpBox.onpointerdown=e=>{cmpBox.setPointerCapture(e.pointerId);dragCmp(e)};
-cmpBox.onpointermove=e=>{if(cmpBox.hasPointerCapture(e.pointerId))dragCmp(e)};
+cmpBox.onpointermove=e=>{if(cmpBox.hasPointerCapture(e.pointerId))dragCmp(e)}}
 
 // Sanctuaries and mining cases: dots open entries, buttons narrow the list
 document.querySelectorAll('.sanc').forEach(box=>{
@@ -65,12 +71,10 @@ document.querySelectorAll('.sanc').forEach(box=>{
   all.forEach((d,i)=>{const ok=!a||d.dataset.t.split(' ').includes(a);d.hidden=!ok;dots[i].classList.toggle('off',!ok);if(!ok)d.open=false})};
  find.hidden=false;find.onclick=e=>{const b=e.target.closest('button');if(b)pick(b.dataset.a)}});
 
-// Sections open one at a time. Without this script the whole site shows as one long page.
-const secs=[...document.querySelectorAll('main>section')],nav=[...document.querySelectorAll('nav a')];
-const show=()=>{const t=document.getElementById(location.hash.slice(1)),s=t&&t.closest('main>section')||secs[0];
- secs.forEach(x=>x.hidden=x!==s);nav.forEach(a=>{if(a.hash==='#'+s.id){a.setAttribute('aria-current','page');a.parentNode.scrollLeft=a.offsetLeft-120}else a.removeAttribute('aria-current')});
- const g=document.getElementById('lang');g.href=g.getAttribute('href').split('#')[0]+'#'+(t?t.id:'home');
- if(t&&t.matches('details'))t.open=true;
- if(t&&t!==s)t.scrollIntoView();else scrollTo(0,0)};
-addEventListener('hashchange',show);show();
+// The menu starts at the current page; a link to one entry opens that entry
+const now=document.querySelector('nav [aria-current]');if(now)now.parentNode.scrollLeft=now.offsetLeft-120;
+const go=()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));
+ const g=document.getElementById('lang');g.href=g.getAttribute('href').split('#')[0]+(t?location.hash:'');
+ if(t&&t.matches('details')){t.open=true;t.scrollIntoView()}};
+addEventListener('hashchange',go);go();
 }

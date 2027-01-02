@@ -1,6 +1,7 @@
 // Fly the Aravalli: a 3D relief map drawn from open elevation data. No libraries, no outside services.
 (()=>{
 const root=document.getElementById('map3d');if(!root)return;
+const here=document.currentScript.src; // data files sit beside this script
 const hi=document.documentElement.lang==='hi',$=q=>root.querySelector(q);
 const stage=$('.stage'),gc=$('.gl'),ov=$('.ov'),pins=$('.pins'),msg=$('.wait'),panel=$('.panel'),steps=[...root.querySelectorAll('.step')];
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),N=1024;
@@ -52,7 +53,7 @@ void main(){float fr=smoothstep(1.5,3.6,far);vec4 a=texture(t,v,-1.2);vec2 n=(a.
  vec2 m=min(v,1.-v);float edge=smoothstep(0.,.09,min(m.x,m.y));vec3 bg=vec3(.114,.039,.09);
  c=mix(bg,c,edge*(1.-smoothstep(far*1.05,far*2.3,q)*.85));o=vec4(c,1.);}`;
 
-const gunzip=async u=>new Uint8Array(await new Response((await fetch(u).then(r=>{if(!r.ok)throw r.status;return r})).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
+const gunzip=async u=>new Uint8Array(await new Response((await fetch(new URL(u,here)).then(r=>{if(!r.ok)throw r.status;return r})).body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
 async function start(){
  try{
   msg.textContent=words.load;
@@ -102,10 +103,10 @@ function draw(){view();gl.clearColor(.114,.039,.09,1);gl.clear(gl.COLOR_BUFFER_B
 const NAMES=[['Mount Abu','माउंट आबू',72.776,24.65],['Udaipur','उदयपुर',73.68,24.58],['Kumbhalgarh','कुंभलगढ़',73.58,25.149],['Ajmer','अजमेर',74.64,26.45],['Jaipur','जयपुर',75.8,26.92],['Sariska','सरिस्का',76.437,27.317],['Delhi','दिल्ली',77.2,28.62],['Idar','ईडर',73.0,23.84],['Thar desert','थार का रेगिस्तान',72.9,27.2,'i'],['The Vindhya, another range','विंध्य, एक अलग पर्वत',76.3,24.85,'i']];
 const labels=NAMES.map(n=>{const e=document.createElement('span');e.textContent=hi?n[1]:n[0];if(n[4])e.className='i';pins.append(e);return{e,x:X(n[2]),y:Y(n[3])}});
 const fix={'case-badkhal':[77.3,28.42],'case-sariska-mines':[76.35,27.23],'case-bhatti':[77.19,28.4]}; // keep neighbouring dots apart
-const dots=[...document.querySelectorAll('.sanc details[data-x]')].map(d=>{const kind=d.getAttribute('name')==='case'?'mine':'park',ll=fix[d.id]||[72.71+(d.dataset.x-15.3)/15.87,28.38-(d.dataset.y-12.7)/18.15];
- const b=document.createElement('button');b.type='button';b.className=kind;b.hidden=true;const nm=d.querySelector('h3').textContent;b.setAttribute('aria-label',nm);pins.append(b);
- const o={e:b,x:X(ll[0]),y:Y(ll[1]),ll,kind,nm};b.onclick=()=>{dots.forEach(q=>q.e.setAttribute('aria-pressed',q===o));const s=d.querySelector('small');
-  const box=$('.found');box.replaceChildren();const h=document.createElement('h3');h.textContent=nm;const p=document.createElement('p');p.textContent=s?s.innerHTML.split('<br>').map(t=>t.replace(/<[^>]+>/g,'')).join(' · '):'';const a=document.createElement('a');a.href='#'+d.id;a.textContent=words.more;box.append(h,p,a);
+const dots=JSON.parse(document.getElementById('places').textContent).map(d=>{const kind=d.k,ll=fix[d.id]||[72.71+(d.x-15.3)/15.87,28.38-(d.y-12.7)/18.15];
+ const b=document.createElement('button');b.type='button';b.className=kind;b.hidden=true;const nm=d.n;b.setAttribute('aria-label',nm);pins.append(b);
+ const o={e:b,x:X(ll[0]),y:Y(ll[1]),ll,kind,nm};b.onclick=()=>{dots.forEach(q=>q.e.setAttribute('aria-pressed',q===o));
+  const box=$('.found');box.replaceChildren();const h=document.createElement('h3');h.textContent=nm;const p=document.createElement('p');p.textContent=d.s;const a=document.createElement('a');a.href=d.u;a.textContent=words.more;box.append(h,p,a);
   goal=[ll[0],ll[1],Math.min(goal[2],wide()?2.6:3.4),goal[3],46];kick()};return o});
 function place(){const put=(o,dy)=>{const z=height(o.x,o.y),s=proj(o.x,o.y,z),off=s[2]<.1||s[0]<-60||s[0]>V.w+60||s[1]<0||s[1]>V.h+20;o.e.style.visibility=off?'hidden':'';if(!off)o.e.style.transform=`translate(${s[0].toFixed(1)}px,${(s[1]+dy).toFixed(1)}px)`};
  labels.forEach(o=>put(o,0));const seen=[];labels.forEach(o=>{if(o.e.style.visibility)return;const t=o.e.style.transform.match(/-?[\d.]+/g).map(Number),w=o.w??=o.e.offsetWidth;if(seen.some(q=>t[0]<q[0]+q[2]+8&&q[0]<t[0]+w+8&&Math.abs(t[1]-q[1])<22))o.e.style.visibility='hidden';else seen.push([...t,w])});dots.forEach(o=>{if(!o.e.hidden)put(o,0)})}
